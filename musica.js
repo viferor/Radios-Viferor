@@ -2044,8 +2044,21 @@ function importMusicListFile() {
 =========================================================================== */
 function openMusicScreen(screen, { replace = false } = {}) {
   if (!musicViewActive()) switchToMusic(true);
+  // Desde los resultados de la búsqueda: se sale de la búsqueda para ver el álbum, artista
+  // o carpeta (antes se volvían a pintar los resultados y parecía que no hacía nada). La
+  // búsqueda se guarda en el historial para que «Atrás» vuelva a ella.
+  const q = musicState.search;
+  if (q) {
+    if (!replace) history.replaceState({ ...(history.state || {}), musicScreen: musicState.screen || 'tab', musicSearch: q }, '');
+    musicState.search = '';
+    if ($m('musSearch')) {
+      $m('musSearch').value = '';
+      $m('musSearch').blur();
+    }
+  }
   const st = { ...(history.state || {}), musicScreen: screen };
   delete st.podcastScreen;
+  delete st.musicSearch;
   if (replace) history.replaceState(st, '');
   else history.pushState(st, '');
   musicState.screen = screen;
@@ -2057,11 +2070,18 @@ window.openMusicScreen = openMusicScreen;
 function restoreMusicHistory(st) {
   if (!musicViewActive()) switchToMusic(true);
   musicState.screen = st?.musicScreen || 'tab';
+  musicState.search = st?.musicSearch || '';
+  if ($m('musSearch')) $m('musSearch').value = musicState.search;
   renderMusicScreen();
 }
 window.restoreMusicHistory = restoreMusicHistory;
 function backFromMusic() {
   if (musicState.search) {
+    if (history.state?.musicSearch) {
+      const st = { ...history.state };
+      delete st.musicSearch;
+      history.replaceState(st, '');
+    }
     setMusicSearch('');
     return;
   }
@@ -2138,6 +2158,10 @@ function setMusicTab(tab) {
 }
 let musSearchTimer = null;
 function setMusicSearch(q) {
+  clearTimeout(musSearchTimer);
+  // Al cerrar el teclado, Android repite el texto: no se vuelve a pintar la lista (se
+  // perdía el toque en el resultado que acababas de pulsar).
+  if (q === musicState.search && $m('musicContent')?.childElementCount) return;
   musicState.search = q;
   if ($m('musSearch') && $m('musSearch').value !== q) $m('musSearch').value = q;
   renderMusicScreen();
@@ -2720,7 +2744,14 @@ function renderMusicSearch(root, q) {
     root.append(collectionActions(songs, { label: 'los resultados' }));
     const box = musEl('div', 'pod-queue');
     root.append(box);
-    appendRowsChunked(box, songs, (t, i) => trackRow(t, i, { onPlay: k => playCollection(songs, k) }));
+    appendRowsChunked(box, songs, (t, i) =>
+      trackRow(t, i, {
+        onPlay: k => {
+          $m('musSearch')?.blur();
+          playCollection(songs, k, { label: 'los resultados' });
+        }
+      })
+    );
   }
 }
 
@@ -4288,6 +4319,13 @@ function initMusic() {
     clearTimeout(musSearchTimer);
     const v = e.target.value.trim();
     musSearchTimer = setTimeout(() => setMusicSearch(v), 220);
+  });
+  // «Buscar» en el teclado: busca ya y cierra el teclado para poder tocar los resultados.
+  $m('musSearch')?.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    setMusicSearch(e.target.value.trim());
+    e.target.blur();
   });
   $m('musMenu')?.addEventListener('click', () =>
     podSheet({

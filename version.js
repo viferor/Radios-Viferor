@@ -3,4 +3,4 @@
 // comprobación de actualizaciones). Para publicar una versión nueva basta
 // con cambiar este archivo (y versionName/versionCode en app/build.gradle
 // si cambia la parte Android).
-window.RV_VERSION = Object.freeze({ version: '1.41.0', build: '14100', releasedAt: '2026-11-22' });
+window.RV_VERSION = Object.freeze({ version: '1.41.1', build: '14110', releasedAt: '2026-11-29' });

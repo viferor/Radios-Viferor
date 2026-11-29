@@ -1,6 +1,16 @@
 # Radios Viferor
 Radios y podcast
 
+## 1.41.1 — Mi música: los resultados de la búsqueda ya se pueden tocar
+
+- Al buscar (p. ej. «the smiths»), tocar un **álbum, artista o carpeta** de los resultados no
+  hacía nada: se abría, pero como la búsqueda seguía activa se volvían a pintar los
+  resultados. Ahora se abre y **Atrás** vuelve a los resultados (otra vez Atrás, los borra).
+- Tocar una **canción** cierra el teclado y la reproduce con el resto de resultados en cola.
+  Si Android repite el texto al cerrar el teclado ya no se vuelve a pintar la lista (podía
+  perderse el toque). La tecla «Buscar» del teclado busca y cierra el teclado.
+- Prueba: `tests/test_music.py` (5 comprobaciones nuevas).
+
 ## 1.41.0 · APK 1.19.0 — Descargar episodios y buscar dentro de tus podcasts
 
 - **Descargar episodios** para escucharlos sin conexión: toca un episodio → «Descargar».
