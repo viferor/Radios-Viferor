@@ -1,6 +1,15 @@
 # Radios Viferor
 Radios y podcast
 
+## 1.42.0 — Radios: búsqueda arriba y «Invítame a un café»
+
+- **Buscar emisoras**: el cuadro de búsqueda ya no está abajo, sino **arriba, junto a la
+  lupa 🔎** (al lado de «←» para volver). Se busca mientras escribes; la tecla «Buscar» del
+  teclado busca y lo cierra. Los desplegables (cadena, provincia, tipo) siguen abajo.
+- **☕ Invítame a un café** (botón «☕ Invítame» en «Mis radios», junto a Guardar y Cargar, y en ☰ Ajustes): las mismas opciones
+  que en Cuídate — PayPal, Bizum (copia el número al tocarlo) y Ko-fi. En la app Android los
+  enlaces se abren en el navegador. Atrás o ✕ lo cierran.
+
 ## 1.41.1 — Mi música: los resultados de la búsqueda ya se pueden tocar
 
 - Al buscar (p. ej. «the smiths»), tocar un **álbum, artista o carpeta** de los resultados no

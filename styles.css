@@ -1082,13 +1082,8 @@ html.dark-mode .active-filters .chip{background:#3a2f12;border-color:#6d5a24;col
 html.dark-mode .search-more{background:#1a1f25;border-color:#353c44;color:#f5f7f9}
 html.dark-mode .search-remote-head{border-color:#353c44}
 @media (max-width:650px){
-  .compact-filters .filters-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:center}
-  .compact-filters .filters-row #textSearch{grid-column:1/4;grid-row:1;width:100%!important;min-width:0;height:40px;font-size:.95rem}
-  .compact-filters .filters-row .btn-search{grid-column:4;grid-row:1;height:40px}
-  .compact-filters .filters-row select{grid-row:2;width:100%!important;min-width:0;height:38px;font-size:.8rem;text-overflow:ellipsis}
-  .compact-filters .filters-row #selectNetwork{grid-column:1}
-  .compact-filters .filters-row #selectLocation{grid-column:2}
-  .compact-filters .filters-row #selectType{grid-column:3/5}
+  .compact-filters .filters-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+  .compact-filters .filters-row select{width:100%!important;min-width:0;height:38px;font-size:.8rem;text-overflow:ellipsis}
 }
 
 /* 1.9.0 — Resultados de podcasts: filtros aplicados */
@@ -1919,3 +1914,33 @@ body.pod-nav #podExpanded #podExpandedSub{color:var(--pn-sub)!important}
 .pn-offline{display:flex;align-items:center;gap:10px;margin:8px 16px 4px;padding:12px 14px;border-radius:14px;background:var(--pn-pill);color:var(--pn-text);font-size:.92rem}
 .pn-offline span{flex:1}
 .pn-offline button{border:0;background:var(--pn-accent);color:#fff;border-radius:16px;padding:7px 12px;font-weight:700}
+
+/* 1.42.0 — Buscar emisoras: el cuadro de búsqueda va arriba, junto a la lupa */
+.radio-search-head{justify-content:flex-start}
+.radio-search-head #btnBackToRadios{flex:0 0 auto;font-size:1.05rem;line-height:1;padding:9px 12px}
+.radio-search-box{flex:1 1 auto;min-width:0;display:flex;gap:6px;align-items:center;margin:0}
+.radio-search-box #textSearch{flex:1 1 auto;min-width:0;height:40px;padding:8px 12px;border:1px solid #d7dce0;border-radius:10px;font-size:.95rem;background:var(--bg);color:var(--text);outline:none}
+.radio-search-box #textSearch:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(211,47,47,.15)}
+.radio-search-head .radio-search-box .btn-search{flex:0 0 auto;height:40px;width:46px;padding:0;border:0;border-radius:10px;background:var(--primary);color:#fff;font-size:1.1rem;line-height:1}
+html.dark-mode .radio-search-box #textSearch{background:#1a1f25;border-color:#353c44;color:#f5f7f9}
+html.dark-mode .radio-search-head .radio-search-box .btn-search{background:var(--primary)!important;border-color:var(--primary)!important;color:#fff!important}
+html.dark-mode .fav-actions .donate-btn{background:linear-gradient(135deg,#ffd60a,#ff9f0a)!important;border-color:transparent!important;color:#000!important}
+html.dark-mode .donate-modal-card .error-modal-head h2{color:#ffd60a!important}
+
+/* 1.42.0 — Invítame a un café (igual que en Cuídate) */
+.fav-actions .donate-btn{background:linear-gradient(135deg,#ffd60a,#ff9f0a);border:1px solid #f0b400;color:#000;font-weight:800;white-space:nowrap}
+.donate-modal-card{width:min(440px,100%);overflow-y:auto}
+.donate-modal-card .error-modal-head h2{color:#c98a00}
+.donate-free{font-size:.85rem;color:#666;margin:0}
+.donate-thanks{font-size:.85rem;line-height:1.5;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.45);border-radius:11px;padding:12px 14px;margin:0}
+.donate-actions{display:flex;flex-direction:column;gap:9px}
+.donate-opt{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:11px;padding:12px 14px;font-weight:800;font-size:.95rem;cursor:pointer;box-sizing:border-box}
+.donate-paypal{background:#0070ba;color:#fff}
+.donate-bizum{background:#7b3fe4;color:#fff}
+.donate-kofi{background:#13c3ff;color:#003049}
+.donate-hint{font-size:.8rem;text-align:center;color:#2e7d32;font-weight:700;margin:0}
+html.dark-mode .donate-modal-card{background:#11151a;color:#f5f7f9}
+html.dark-mode .donate-free{color:#aab3bc}
+html.dark-mode .donate-thanks{background:rgba(255,214,10,.08);border-color:rgba(255,214,10,.3);color:#f5f7f9}
+html.dark-mode .donate-modal-card .error-modal-head button{background:#262c33;color:#f5f7f9}
+html.dark-mode .donate-hint{color:#81c784}

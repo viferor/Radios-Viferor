@@ -549,7 +549,7 @@ function renderFavoritas() {
   const frag = document.createDocumentFragment();
   if (!favorites.length) {
     favGrid.innerHTML =
-      '<div class="status-msg big"><div class="empty-icon">⭐</div><h2>Sin favoritas</h2><p>Pulsa "🔍 Buscar" y añade con ★</p></div>';
+      '<div class="status-msg big"><div class="empty-icon">⭐</div><h2>Sin favoritas</h2><p>Pulsa "🔎 Buscar emisoras" y añade con ★</p></div>';
     return;
   }
   favorites.forEach((s, i) => frag.appendChild(cardFor(s, i, true)));
@@ -2101,8 +2101,13 @@ function init() {
     document.getElementById(id).addEventListener('change', aplicarFiltros)
   );
   document.getElementById('textSearch').addEventListener('keydown', e => {
-    if (e.key === 'Enter') aplicarFiltros();
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      aplicarFiltros();
+      e.target.blur(); // cierra el teclado del móvil
+    }
   });
+  iniciarDonativo();
   // Busca mientras escribes; los chips de arriba quitan cada filtro.
   document.getElementById('textSearch').addEventListener('input', () => {
     actualizarChips();
@@ -2176,3 +2181,57 @@ window.addEventListener('beforeunload', guardarAlSalir);
 window.addEventListener('error', e => console.error('UI error', e.error || e.message));
 window.addEventListener('unhandledrejection', e => console.error('Unhandled rejection', e.reason));
 window.addEventListener('load', init);
+
+// 1.42.0 — «Invítame a un café»: mismas opciones que en Cuídate (PayPal, Bizum, Ko-fi).
+// En la APK los enlaces se abren en el navegador (MainActivity.handleNavigation).
+const BIZUM_TELEFONO = '638000505';
+function abrirDonativo() {
+  document.getElementById('settingsMenu')?.setAttribute('hidden', '');
+  const m = document.getElementById('donateModal');
+  const hint = document.getElementById('donateHint');
+  if (hint) hint.hidden = true;
+  if (m) m.hidden = false;
+}
+function cerrarDonativo() {
+  const m = document.getElementById('donateModal');
+  if (m) m.hidden = true;
+}
+async function copiarBizum() {
+  const hint = document.getElementById('donateHint');
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(BIZUM_TELEFONO);
+    ok = true;
+  } catch {
+    try {
+      const t = document.createElement('textarea');
+      t.value = BIZUM_TELEFONO;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      ok = document.execCommand('copy');
+      t.remove();
+    } catch {}
+  }
+  if (hint) {
+    hint.textContent = ok
+      ? '📋 Número copiado: 638 00 05 05. Pégalo en Bizum desde la app de tu banco. ¡Gracias! 💛'
+      : 'Bizum al 638 00 05 05 desde la app de tu banco. ¡Gracias! 💛';
+    hint.hidden = false;
+  }
+}
+function iniciarDonativo() {
+  document.getElementById('btnDonate')?.addEventListener('click', abrirDonativo);
+  document.getElementById('btnRadioDonate')?.addEventListener('click', abrirDonativo);
+  document.getElementById('btnCloseDonate')?.addEventListener('click', cerrarDonativo);
+  document.getElementById('btnCopyBizum')?.addEventListener('click', copiarBizum);
+  const m = document.getElementById('donateModal');
+  m?.addEventListener('click', e => {
+    if (e.target === m) cerrarDonativo();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && m && !m.hidden) cerrarDonativo();
+  });
+}

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#d32f2f" />
 <script>try{if(localStorage.getItem('radios_viferor_theme')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}</script>
 <title>Radios Viferor</title>
-<link rel="stylesheet" href="styles.css?v=14110" />
+<link rel="stylesheet" href="styles.css?v=14200" />
 </head>
 <body>
 <header class="app-header">
@@ -18,6 +18,7 @@
 </div>
 <div class="settings-menu" id="settingsMenu" hidden>
   <div class="settings-menu-title">⚙️ Ajustes</div>
+  <button id="btnDonate" type="button">☕ Invítame a un café</button>
   <button id="btnErrorLog" type="button">🧾 Registro de errores</button>
   <button id="btnCheckUpdates" type="button">🔄 Buscar actualizaciones</button>
   <button id="btnImportPodcasts" type="button">📂 Importar podcasts (OPML)</button>
@@ -47,21 +48,26 @@
 <div class="fav-actions">
 <button class="backup-btn" id="btnExportar" type="button">💾 Guardar</button>
 <label class="backup-btn">📂 Cargar<input type="file" id="fileImportar" accept=".json" hidden /></label>
+<button class="backup-btn donate-btn" id="btnRadioDonate" type="button" title="Invítame a un café" aria-label="Invítame a un café">☕ Invítame</button>
 <span class="fav-counter">⭐ <span id="favCount">0</span></span>
 </div>
 <main class="fav-grid" id="favGrid">
 <div class="status-msg big">
 <div class="empty-icon">⭐</div>
 <h2>Sin favoritas</h2>
-<p>Pulsa "🔍 Buscar" y añade con ★</p>
+<p>Pulsa "🔎 Buscar emisoras" y añade con ★</p>
 </div>
 </main>
 </section>
 
 <section class="view view-search" id="viewSearch">
-<div class="radio-search-head"><button id="btnBackToRadios" type="button">← Volver a Radios</button><strong>🔎 Buscar emisoras</strong></div>
+<div class="radio-search-head"><button id="btnBackToRadios" type="button" aria-label="Volver a Radios" title="Volver a Radios">←</button>
+<form class="radio-search-box" id="radioSearchForm" role="search" onsubmit="return false">
+<input type="search" id="textSearch" placeholder="Nombre, ciudad, frecuencia…" autocomplete="off" enterkeyhint="search" aria-label="Buscar emisoras" />
+<button class="btn-search" id="btnAplicar" type="button" aria-label="Buscar" title="Buscar">🔎</button>
+</form></div>
 <main class="search-grid" id="stationsGrid">
-<div class="status-msg">Pulsa "Buscar" para ver emisoras</div>
+<div class="status-msg">Escribe arriba o pulsa 🔎 para ver emisoras</div>
 </main>
 <div class="compact-filters">
 <div class="filters-row">
@@ -80,8 +86,6 @@
 <option value="autonomica">🏛️ Autonómica</option>
 <option value="tematica">🎭 Temática</option>
 </select>
-<input type="search" id="textSearch" placeholder="🔍 Nombre, ciudad, frecuencia…" autocomplete="off" enterkeyhint="search" />
-<button class="btn-search" id="btnAplicar" type="button">Buscar</button>
 </div>
 <div class="active-filters" id="activeFilters" hidden></div>
 </div>
@@ -230,6 +234,20 @@
   </div>
 </div>
 
+<div class="error-modal donate-modal" id="donateModal" hidden>
+  <div class="error-modal-card donate-modal-card" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="error-modal-head"><h2 id="donateTitle">☕ Invítame a un café</h2><button id="btnCloseDonate" type="button" aria-label="Cerrar">✕</button></div>
+    <p class="donate-free">App gratuita y sin publicidad.</p>
+    <p class="donate-thanks">Gracias de corazón por pensar en apoyar este proyecto 💛 Cada café ayuda a que Radios Viferor siga siendo gratuita, sin publicidad, y a que pueda seguir mejorándola. Si decides invitarme a uno, significa muchísimo — ¡y si no puedes ahora mismo, con usar la app y recomendarla ya es más que suficiente!</p>
+    <div class="donate-actions">
+      <a class="donate-opt donate-paypal" href="https://www.paypal.com/paypalme/viferor" target="_blank" rel="noopener">💳 PayPal</a>
+      <button class="donate-opt donate-bizum" id="btnCopyBizum" type="button">📱 Bizum: +34 638 00 05 05</button>
+      <a class="donate-opt donate-kofi" href="https://ko-fi.com/viferor" target="_blank" rel="noopener">☕ Ko-fi</a>
+    </div>
+    <p class="donate-hint" id="donateHint" hidden></p>
+  </div>
+</div>
+
 <div class="update-modal" id="updateModal" hidden>
   <div class="update-modal-card"><h2>🔄 Buscar actualizaciones</h2><p id="updateStatus">Comprobando versión…</p><button id="btnCloseUpdate" type="button">Cerrar</button></div>
 </div>
@@ -257,18 +275,18 @@
   </div>
 </div>
 
-<script src="version.js?v=14110"></script>
+<script src="version.js?v=14200"></script>
 <script src="vendor/hls.min.js"></script>
-<script src="stations-data.js?v=14110"></script>
-<script src="buscador-radios.js?v=14110"></script>
-<script src="app.js?v=14110"></script>
-<script src="podcasts.js?v=14110"></script>
-<script src="podcast-listas.js?v=14110"></script>
-<script src="podcast-inicio.js?v=14110"></script>
-<script src="motor-nativo.js?v=14110"></script>
-<script src="musica.js?v=14110"></script>
-<script src="letras.js?v=14110"></script>
-<script src="ecualizador.js?v=14110"></script>
-<script src="diagnostics.js?v=14110"></script>
+<script src="stations-data.js?v=14200"></script>
+<script src="buscador-radios.js?v=14200"></script>
+<script src="app.js?v=14200"></script>
+<script src="podcasts.js?v=14200"></script>
+<script src="podcast-listas.js?v=14200"></script>
+<script src="podcast-inicio.js?v=14200"></script>
+<script src="motor-nativo.js?v=14200"></script>
+<script src="musica.js?v=14200"></script>
+<script src="letras.js?v=14200"></script>
+<script src="ecualizador.js?v=14200"></script>
+<script src="diagnostics.js?v=14200"></script>
 </body>
 </html>
