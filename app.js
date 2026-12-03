@@ -2225,6 +2225,8 @@ async function copiarBizum() {
 function iniciarDonativo() {
   document.getElementById('btnDonate')?.addEventListener('click', abrirDonativo);
   document.getElementById('btnRadioDonate')?.addEventListener('click', abrirDonativo);
+  document.getElementById('musDonate')?.addEventListener('click', abrirDonativo);
+  window.abrirDonativo = abrirDonativo;
   document.getElementById('btnCloseDonate')?.addEventListener('click', cerrarDonativo);
   document.getElementById('btnCopyBizum')?.addEventListener('click', copiarBizum);
   const m = document.getElementById('donateModal');

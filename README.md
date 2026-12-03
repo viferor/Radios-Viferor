@@ -1,6 +1,13 @@
 # Radios Viferor
 Radios y podcast
 
+## 1.44.0 — «Invítame a un café» en las tres pestañas
+
+- Además de en **Radios** («☕ Invítame», junto a Guardar y Cargar) y en ☰ Ajustes, ahora
+  hay un botón **☕** amarillo en **Podcasts** (arriba, junto a la 🔍 y ⋮, en todas sus
+  pantallas) y en **Música** (junto al buscador, antes de ⋯). Todos abren la misma ventana
+  con PayPal, Bizum y Ko-fi.
+
 ## 1.43.0 · APK 1.20.0 — Nuevo nombre: «Cuídate a tu ritmo» y logo nuevo
 
 - La app pasa a llamarse **Cuídate a tu ritmo** (antes «Radios Viferor»): nombre bajo el

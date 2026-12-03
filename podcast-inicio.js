@@ -323,11 +323,12 @@
     const h = el('div', 'pn-head');
     h.innerHTML = `<div class="pn-head-row">${back ? `<button class="pn-ico pn-back" type="button" aria-label="Volver">${ico('back')}</button>` : ''}<h2>${pEsc(title)}</h2>${extra
       .map((x, i) => `<button class="pn-ico" data-x="${i}" type="button" aria-label="${pEsc(x.label)}">${ico(x.icon)}</button>`)
-      .join('')}<button class="pn-ico pn-search" type="button" aria-label="Buscar episodios">${ico('search')}</button>${
+      .join('')}<button class="pn-ico pn-donate" type="button" aria-label="Invítame a un café" title="Invítame a un café">☕</button><button class="pn-ico pn-search" type="button" aria-label="Buscar episodios">${ico('search')}</button>${
       onMore ? `<button class="pn-ico pn-more" type="button" aria-label="Más opciones">${ico('more')}</button>` : ''
     }</div>${sub ? `<p class="pn-head-sub">${pEsc(sub)}</p>` : ''}`;
     h.querySelector('.pn-back')?.addEventListener('click', backFromPodcast);
     h.querySelector('.pn-search').onclick = () => SCREENS.epsearch('push');
+    h.querySelector('.pn-donate').onclick = () => window.abrirDonativo?.();
     if (onMore) h.querySelector('.pn-more').onclick = onMore;
     extra.forEach((x, i) => (h.querySelector(`[data-x="${i}"]`).onclick = x.on));
     return h;

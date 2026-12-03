@@ -1944,3 +1944,7 @@ html.dark-mode .donate-free{color:#aab3bc}
 html.dark-mode .donate-thanks{background:rgba(255,214,10,.08);border-color:rgba(255,214,10,.3);color:#f5f7f9}
 html.dark-mode .donate-modal-card .error-modal-head button{background:#262c33;color:#f5f7f9}
 html.dark-mode .donate-hint{color:#81c784}
+
+/* 1.44.0 — Botón «Invítame a un café» también en Podcasts y Música */
+.pn-ico.pn-donate{width:40px;height:40px;flex:0 0 40px;margin-right:4px;background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;font-size:1.15rem;box-shadow:0 2px 6px rgba(255,159,10,.35)}
+.mus-searchbar button.mus-donate,html.dark-mode .mus-searchbar button.mus-donate{background:linear-gradient(135deg,#ffd60a,#ff9f0a);border-color:#f0b400;color:#000}
