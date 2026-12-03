@@ -1963,5 +1963,5 @@ html.dark-mode .install-ico{background:#262c33}
 html.dark-mode .install-note{background:#3a2f12;border-color:#6d5a24;color:#ffe08a}
 html.dark-mode .install-modal-card .error-modal-head button{background:#262c33;color:#f5f7f9}
 /* iPhone: que nada quede debajo de la barrita de abajo (indicador de inicio) */
-html.ios body{padding-bottom:env(safe-area-inset-bottom)}
-html.ios body.podcast-subs-fullscreen .view-podcasts{bottom:env(safe-area-inset-bottom)}
+html.ios body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+html.ios body.podcast-subs-fullscreen .view-podcasts{top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}

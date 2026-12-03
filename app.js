@@ -2248,7 +2248,8 @@ function iniciarInstalar() {
   const btn = document.getElementById('btnInstallApp');
   const modal = document.getElementById('installModal');
   if (!btn || !modal) return;
-  const enApk = !!window.Android;
+  // Dentro de la APK o de la app de iPhone (IPA con Capacitor) no tiene sentido instalarla.
+  const enApk = !!window.Android || !!window.Capacitor?.isNativePlatform?.();
   const mostrar = () => (btn.hidden = enApk || window.RV_STANDALONE || !(window.RV_IOS || installPrompt));
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();

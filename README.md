@@ -1,6 +1,17 @@
 # Radios Viferor
 Radios y podcast
 
+## 1.46.0 — App para iPhone (IPA) sin App Store, como Cuídate
+
+- Nueva carpeta `ios-app/` (Capacitor 8) y flujo `.github/workflows/ios-ipa.yml`: GitHub
+  compila en un Mac **`CuidateATuRitmo-iOS.ipa` sin firmar** (Actions → «iOS IPA» →
+  artefacto). Se instala con **Sideloadly** y tu Apple ID (la firma gratuita dura 7 días).
+- La app carga la web, así que los cambios de la web llegan solos. Añade lo nativo para el
+  audio: sesión «playback» (sigue sonando bloqueado y con el modo silencio) y
+  `UIBackgroundModes = audio`. Icono y nombre «Cuídate a tu ritmo».
+- Web: el botón «Instalar la app» no sale dentro de la IPA, y en iPhone se respeta el hueco
+  de arriba (isla / notch) además de la barrita de abajo.
+
 ## 1.45.0 — Instalar en el iPhone sin App Store
 
 - La web ya es una **app instalable** (PWA), como Cuídate: `manifest.webmanifest`, iconos

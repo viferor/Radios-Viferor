@@ -1,0 +1,14 @@
+{
+  "appId": "com.viferor.radioespana",
+  "appName": "Cuídate a tu ritmo",
+  "webDir": "www",
+  "server": {
+    "url": "https://radiosviferor.vercel.app",
+    "cleartext": false,
+    "allowNavigation": ["radiosviferor.vercel.app"]
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#d32f2f"
+  }
+}
