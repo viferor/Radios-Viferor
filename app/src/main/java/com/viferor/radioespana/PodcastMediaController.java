@@ -63,7 +63,7 @@ public final class PodcastMediaController {
     private final NotificationManager notifications;
     private final ExecutorService imageExecutor = Executors.newSingleThreadExecutor();
     private String title = "Podcast";
-    private String subtitle = "Radios Viferor";
+    private String subtitle = "Cuídate a tu ritmo";
     private String artworkUrl = "";
     private long durationMs = 0;
     private long positionMs = 0;
@@ -74,7 +74,7 @@ public final class PodcastMediaController {
     private String artworkBitmapUrl = "";
     // Emisora de radio actual (se muestra como «álbum» en la pantalla de bloqueo).
     private String radioStation = "";
-    private static String widgetTitle = "Radios Viferor";
+    private static String widgetTitle = "Cuídate a tu ritmo";
     private static String widgetSubtitle = "Sin reproducción";
     private static boolean widgetPlaying = false;
     private static String widgetType = "radio";
@@ -93,7 +93,7 @@ public final class PodcastMediaController {
         this.activity = activity;
         notifications = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
         createChannel();
-        session = new MediaSession(activity, "Radios Viferor Podcasts");
+        session = new MediaSession(activity, "Cuídate a tu ritmo Podcasts");
         session.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
         session.setCallback(new MediaSession.Callback() {
             // Podcasts y música usan los mismos controles; cambia el nombre de las funciones web.
@@ -114,7 +114,7 @@ public final class PodcastMediaController {
     private void createChannel() {
         if (Build.VERSION.SDK_INT >= 26 && notifications != null) {
             NotificationChannel c = new NotificationChannel(CHANNEL_ID, "Reproductor multimedia", NotificationManager.IMPORTANCE_LOW);
-            c.setDescription("Controles multimedia de Radios Viferor");
+            c.setDescription("Controles multimedia de Cuídate a tu ritmo");
             c.setShowBadge(false);
             notifications.createNotificationChannel(c);
         }
@@ -129,7 +129,7 @@ public final class PodcastMediaController {
         String sec = "music".equalsIgnoreCase(section) ? "music" : "podcast";
         activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putString(PREF_PLAYBACK_SECTION, sec).apply();
         this.title = TextUtils.isEmpty(title) ? "Podcast" : title;
-        this.subtitle = TextUtils.isEmpty(subtitle) ? "Radios Viferor" : subtitle;
+        this.subtitle = TextUtils.isEmpty(subtitle) ? "Cuídate a tu ritmo" : subtitle;
         this.artworkUrl = artworkUrl == null ? "" : artworkUrl;
         this.durationMs = Math.max(0, durationMs);
         this.positionMs = Math.max(0, positionMs);

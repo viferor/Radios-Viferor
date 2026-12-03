@@ -1,6 +1,19 @@
 # Radios Viferor
 Radios y podcast
 
+## 1.43.0 · APK 1.20.0 — Nuevo nombre: «Cuídate a tu ritmo» y logo nuevo
+
+- La app pasa a llamarse **Cuídate a tu ritmo** (antes «Radios Viferor»): nombre bajo el
+  icono, pestaña del navegador, notificaciones, widget, controles multimedia y textos.
+- **Logo nuevo** basado en el de Cuídate (mismo degradado azul-verde y latido): unos
+  auriculares cuya barra es la línea de latido. Icono Android normal, redondo y adaptativo
+  (fondo en degradado), imagen del widget y favicon de la web (`icon.svg`, `icon-192.png`,
+  `apple-touch-icon.png`).
+- No cambia nada por dentro: mismo paquete (`com.viferor.radioespana`), mismas claves de
+  `localStorage` y los backups antiguos se siguen pudiendo cargar.
+- Si el móvil sigue enseñando el icono antiguo tras instalar el APK, reinicia el lanzador
+  (o el móvil): Android a veces guarda el icono en caché.
+
 ## 1.42.0 — Radios: búsqueda arriba y «Invítame a un café»
 
 - **Buscar emisoras**: el cuadro de búsqueda ya no está abajo, sino **arriba, junto a la

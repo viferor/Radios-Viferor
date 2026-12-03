@@ -1299,7 +1299,7 @@
     go('downloads', mode, root => {
       root.append(head('Descargas', { back: true, sub: dlApi() ? dlSummary() : '', onMore: downloadsMenu }));
       if (!dlApi()) {
-        root.append(emptyBox('⬇', 'Solo en la app Android', 'Para descargar episodios y escucharlos sin conexión, abre Radios Viferor en la app Android (1.19 o posterior).'));
+        root.append(emptyBox('⬇', 'Solo en la app Android', 'Para descargar episodios y escucharlos sin conexión, abre Cuídate a tu ritmo en la app Android (1.19 o posterior).'));
         return;
       }
       const eps = downloadedEpisodes();

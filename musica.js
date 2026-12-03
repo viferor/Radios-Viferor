@@ -2192,7 +2192,7 @@ function renderMusicSetup(state, detail = '') {
   const root = $m('musicContent');
   if (!root || !musicViewActive()) return;
   const T = {
-    ask: ['🎵', 'Tu música, aquí', 'Para ver las canciones guardadas en el móvil, Radios Viferor necesita permiso para leer «Música y audio». No se sube nada a internet: todo se queda en el móvil.', [['🔓 Permitir acceso a la música', () => window.Android.requestMusicPermission(), 'primary']]],
+    ask: ['🎵', 'Tu música, aquí', 'Para ver las canciones guardadas en el móvil, Cuídate a tu ritmo necesita permiso para leer «Música y audio». No se sube nada a internet: todo se queda en el móvil.', [['🔓 Permitir acceso a la música', () => window.Android.requestMusicPermission(), 'primary']]],
     denied: ['🔒', 'Sin permiso', 'Sin el permiso de «Música y audio» no se pueden leer tus canciones.', [['🔓 Volver a pedir permiso', () => window.Android.requestMusicPermission(), 'primary']]],
     blocked: ['🔒', 'Permiso desactivado', 'Android ya no deja volver a preguntarlo. Ábrelo en Ajustes → Permisos → «Música y audio» → Permitir, y vuelve aquí.', [['⚙️ Abrir los ajustes de la app', () => window.Android.openAppSettings(), 'primary']]],
     'old-apk': ['⬆️', 'Actualiza la app', 'Para leer la música del móvil hace falta la versión 1.10.0 o posterior de la app Android (la parte web ya está al día). Instala el APK nuevo encima del actual: tus radios, podcasts y listas se conservan.', []],
@@ -3669,7 +3669,7 @@ function musicListMenu(l, inside = false) {
       manual && l.items.length > 1 && { icon: '⇅', label: 'Ordenar…', on: () => sortMusicListMenu(l) },
       manual && l.items.length > 1 && { icon: '👯', label: 'Quitar repetidas', hint: (n => (n ? plural(n, 'repetida', 'repetidas') : 'No hay ninguna'))(listInternalDups(l).length), on: () => removeListDups(l) },
       { icon: '📤', label: 'Exportar como M3U', hint: 'Para VLC, Poweramp, foobar2000…', on: () => exportMusicList(l, 'm3u') },
-      { icon: '💾', label: 'Exportar (copia de Radios Viferor)', on: () => exportMusicList(l, 'json') },
+      { icon: '💾', label: 'Exportar (copia de Cuídate a tu ritmo)', on: () => exportMusicList(l, 'json') },
       {
         icon: '🗑',
         label: 'Borrar la lista',

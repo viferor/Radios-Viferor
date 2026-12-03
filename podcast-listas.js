@@ -712,7 +712,7 @@ function importPodcastListFile() {
         const d = JSON.parse(r.result);
         const raw = d?.type === 'radios-viferor-playlist' ? [d.list] : Array.isArray(d?.lists) ? d.lists : d?.name ? [d] : [];
         const got = raw.map(x => normalizeList({ ...x, id: newListId(), createdAt: Date.now() })).filter(Boolean);
-        if (!got.length) throw Error('El archivo no contiene ninguna lista de Radios Viferor.');
+        if (!got.length) throw Error('El archivo no contiene ninguna lista de Cuídate a tu ritmo.');
         got.forEach(l => {
           if (podcastState.lists.some(x => x.name === l.name)) l.name += ' (importada)';
           podcastState.lists.push(l);

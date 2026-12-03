@@ -1,4 +1,6 @@
-# Radios Viferor — Contexto completo para el asistente de IA
+# Cuídate a tu ritmo (antes Radios Viferor) — Contexto completo para el asistente de IA
+
+> **Nombre:** desde la web 1.43.0 / APK 1.20.0 la app se llama **«Cuídate a tu ritmo»** (logo: auriculares con latido, estilo Cuídate). El repo, el paquete Android y las claves internas siguen con los nombres antiguos.
 
 > **Para la IA (DeepSeek u otra):** lee este archivo entero antes de tocar nada. Es el traspaso
 > del asistente que ha construido el proyecto hasta ahora. Aquí está qué es, cómo está hecho,

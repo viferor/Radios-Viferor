@@ -1861,7 +1861,7 @@ function importFullBackupFile(file) {
         typeof d.storage !== 'object' ||
         Array.isArray(d.storage)
       )
-        throw Error('El archivo no es un backup completo válido de Radios Viferor.');
+        throw Error('El archivo no es un backup completo válido de Cuídate a tu ritmo.');
       if (!confirm('⚠️ Restaurar este backup sustituirá los datos actuales de la aplicación. ¿Continuar?'))
         return;
       localStorage.clear();

@@ -1,4 +1,4 @@
-// Buscador de emisoras de Radios Viferor.
+// Buscador de emisoras de Cuídate a tu ritmo.
 //
 // - Geografía: cada emisora se asigna a provincias (por su campo de provincia o por
 //   localidades de su nombre: «SER Calatayud» → Zaragoza) y a una comunidad. Las

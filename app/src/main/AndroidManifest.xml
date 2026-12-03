@@ -20,7 +20,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="true"
-        android:label="Radios Viferor"
+        android:label="Cuídate a tu ritmo"
         android:usesCleartextTraffic="false"
         android:theme="@style/AppTheme"
         android:hardwareAccelerated="true">
@@ -59,9 +59,9 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
-            android:label="Radios Viferor"
+            android:label="Cuídate a tu ritmo"
             android:theme="@android:style/Theme.NoDisplay">
-            <intent-filter android:label="Radios Viferor">
+            <intent-filter android:label="Cuídate a tu ritmo">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
@@ -75,7 +75,7 @@
                 <data android:mimeType="application/x-mpegurl" />
                 <data android:mimeType="application/vnd.apple.mpegurl" />
             </intent-filter>
-            <intent-filter android:label="Radios Viferor">
+            <intent-filter android:label="Cuídate a tu ritmo">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="audio/*" />

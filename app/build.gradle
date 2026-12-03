@@ -10,8 +10,8 @@ android {
         applicationId 'com.viferor.radioespana'
         minSdk 23
         targetSdk 34
-        versionCode 11900
-        versionName '1.19.0'
+        versionCode 12000
+        versionName '1.20.0'
     }
 
     // En GitHub Actions se firma siempre con la clave del PC (secreto DEBUG_KEYSTORE_B64, que el

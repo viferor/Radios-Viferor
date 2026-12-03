@@ -1049,7 +1049,7 @@ function sharePodcast(p) {
     }
   } catch (e) {}
   if (navigator.share) {
-    navigator.share({ title, text: `${title} — Radios Viferor`, url }).catch(() => {});
+    navigator.share({ title, text: `${title} — Cuídate a tu ritmo`, url }).catch(() => {});
     return;
   }
   try {
@@ -1679,7 +1679,7 @@ async function exportPodcastOPML() {
         `<outline text="${esc(p.title)}" title="${esc(p.title)}" type="rss" xmlUrl="${esc(p.feedUrl)}"${p.webUrl ? ` htmlUrl="${esc(p.webUrl)}"` : ''} />`
     )
     .join('\n');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0"><head><title>Radios Viferor Podcasts</title></head><body>\n${body}\n</body></opml>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0"><head><title>Cuídate a tu ritmo Podcasts</title></head><body>\n${body}\n</body></opml>`;
   const name = 'radios-viferor-podcasts-' + new Date().toISOString().slice(0, 10) + '.opml';
   if (window.Android && typeof window.Android.saveTextFile === 'function') {
     window.Android.saveTextFile(name, xml, 'text/x-opml');
@@ -1904,7 +1904,7 @@ function syncPodcastAndroidMedia(force = false) {
         window.__podMediaStarted = true;
         window.Android.startPodcastMedia(
           e.title || 'Podcast',
-          e.podcastTitle || e.author || 'Radios Viferor',
+          e.podcastTitle || e.author || 'Cuídate a tu ritmo',
           e.podcastArt || e.image || '',
           d,
           pos,

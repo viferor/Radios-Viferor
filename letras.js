@@ -86,7 +86,7 @@ function fmtLrcTime(sec) {
   return `${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`;
 }
 function toLrc(t, lines, offset = 0) {
-  const head = [`[ti:${t.title}]`, t.artist && `[ar:${t.artist}]`, t.album && `[al:${t.album}]`, offset ? `[offset:${Math.round(offset * 1000)}]` : '', '[by:Radios Viferor]'].filter(Boolean);
+  const head = [`[ti:${t.title}]`, t.artist && `[ar:${t.artist}]`, t.album && `[al:${t.album}]`, offset ? `[offset:${Math.round(offset * 1000)}]` : '', '[by:Cuídate a tu ritmo]'].filter(Boolean);
   return head.concat(lines.filter(l => l.t != null).map(l => `[${fmtLrcTime(l.t)}]${l.text}`)).join('\n') + '\n';
 }
 
@@ -1039,7 +1039,7 @@ function aiKeySetup() {
   const cur = aiDeviceKey() || { provider: 'gemini', key: '' };
   box.innerHTML = `<p>Para explicar el significado hace falta una <b>IA</b>. La forma más sencilla y <b>gratis</b>: crea una clave de Google Gemini en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (con tu cuenta de Google) y pégala aquí. También vale una de Anthropic (Claude), de pago.</p>
     <form class="pod-sheet-form"><label><span>Proveedor</span><select data-k="provider"><option value="gemini">Google Gemini (gratis)</option><option value="anthropic">Anthropic Claude</option></select></label><label><span>Clave</span><input data-k="key" type="password" autocomplete="off" placeholder="Pega aquí la clave"></label><button type="submit" class="pod-sheet-ok">Guardar y explicar</button></form>
-    <p class="lyr-ai-note">La clave se guarda solo en este dispositivo y viaja a tu servidor de Radios Viferor para hacer la consulta. Si prefieres no guardarla aquí, ponla en Vercel como variable GEMINI_API_KEY o ANTHROPIC_API_KEY.</p>`;
+    <p class="lyr-ai-note">La clave se guarda solo en este dispositivo y viaja a tu servidor de Cuídate a tu ritmo para hacer la consulta. Si prefieres no guardarla aquí, ponla en Vercel como variable GEMINI_API_KEY o ANTHROPIC_API_KEY.</p>`;
   const f = box.querySelector('form');
   f.querySelector('[data-k=provider]').value = cur.provider;
   f.querySelector('[data-k=key]').value = cur.key || '';

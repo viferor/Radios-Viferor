@@ -505,10 +505,10 @@ public class MainActivity extends Activity {
             if (nm != null) {
                 NotificationChannel channel = new NotificationChannel(
                         NOTIFICATION_CHANNEL_ID,
-                        "Radios Viferor",
+                        "Cuídate a tu ritmo",
                         NotificationManager.IMPORTANCE_DEFAULT
                 );
-                channel.setDescription("Notificaciones de Radios Viferor");
+                channel.setDescription("Notificaciones de Cuídate a tu ritmo");
                 nm.createNotificationChannel(channel);
             }
         }
@@ -933,7 +933,7 @@ public class MainActivity extends Activity {
                 Intent send = new Intent(Intent.ACTION_SEND);
                 send.setType("text/plain");
                 send.putExtra(Intent.EXTRA_SUBJECT, safeTitle);
-                send.putExtra(Intent.EXTRA_TEXT, safeTitle + " — Radios Viferor\n" + safeUrl);
+                send.putExtra(Intent.EXTRA_TEXT, safeTitle + " — Cuídate a tu ritmo\n" + safeUrl);
                 startActivity(Intent.createChooser(send, "Compartir podcast"));
             } catch (Exception e) {
                 Toast.makeText(MainActivity.this, "No se pudo compartir el podcast", Toast.LENGTH_SHORT).show();
