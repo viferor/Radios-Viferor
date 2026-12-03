@@ -1,6 +1,20 @@
 # Radios Viferor
 Radios y podcast
 
+## 1.45.0 — Instalar en el iPhone sin App Store
+
+- La web ya es una **app instalable** (PWA), como Cuídate: `manifest.webmanifest`, iconos
+  (normales, «maskable» y `apple-touch-icon` a sangre para iOS) y etiquetas de Apple para que
+  se abra a pantalla completa con el nombre «Cuídate a tu ritmo».
+- **☰ → «📲 Instalar la app»**: en iPhone/iPad explica los pasos (Safari → Compartir →
+  «Añadir a pantalla de inicio») y qué funciona allí; en Chrome/Edge (Android sin la APK o
+  escritorio) instala directamente. No sale dentro de la APK ni si ya está instalada.
+- Ajustes para iPhone: las radios HLS usan el reproductor nativo de Safari (mejor con la
+  pantalla bloqueada); en Mi música se eligen canciones en la app Archivos (iOS no deja
+  elegir carpetas); el reproductor no queda bajo la barrita de inicio.
+- Sin service worker a propósito: no hace falta para instalarla y así no interfiere con la
+  música local ni las descargas de la APK.
+
 ## 1.44.0 — «Invítame a un café» en las tres pestañas
 
 - Además de en **Radios** («☕ Invítame», junto a Guardar y Cargar) y en ☰ Ajustes, ahora

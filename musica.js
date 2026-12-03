@@ -320,12 +320,14 @@ async function pickMusicFolder() {
   const input = document.createElement('input');
   input.type = 'file';
   input.multiple = true;
-  input.webkitdirectory = true;
+  // iPhone/iPad no deja elegir carpetas: se eligen las canciones en la app Archivos.
+  if (window.RV_IOS) input.accept = 'audio/*,.mp3,.m4a,.aac,.flac,.wav,.ogg,.opus,.lrc';
+  else input.webkitdirectory = true;
   input.onchange = async () => {
     musicState.lrcFiles = new Map();
     [...(input.files || [])].filter(f => /\.lrc$/i.test(f.name)).forEach(f => musicState.lrcFiles.set(mNorm(stripExt(f.webkitRelativePath || f.name)), f));
     const files = [...(input.files || [])].filter(f => MUS_AUDIO_EXT.test(f.name));
-    if (!files.length) return podToast('No hay archivos de música en esa carpeta');
+    if (!files.length) return podToast(window.RV_IOS ? 'No has elegido ninguna canción' : 'No hay archivos de música en esa carpeta');
     const items = files.map(f => {
       const rel = f.webkitRelativePath || f.name;
       const parts = rel.split('/');
@@ -2196,7 +2198,7 @@ function renderMusicSetup(state, detail = '') {
     denied: ['🔒', 'Sin permiso', 'Sin el permiso de «Música y audio» no se pueden leer tus canciones.', [['🔓 Volver a pedir permiso', () => window.Android.requestMusicPermission(), 'primary']]],
     blocked: ['🔒', 'Permiso desactivado', 'Android ya no deja volver a preguntarlo. Ábrelo en Ajustes → Permisos → «Música y audio» → Permitir, y vuelve aquí.', [['⚙️ Abrir los ajustes de la app', () => window.Android.openAppSettings(), 'primary']]],
     'old-apk': ['⬆️', 'Actualiza la app', 'Para leer la música del móvil hace falta la versión 1.10.0 o posterior de la app Android (la parte web ya está al día). Instala el APK nuevo encima del actual: tus radios, podcasts y listas se conservan.', []],
-    pick: ['📁', 'Elige tu carpeta de música', window.showDirectoryPicker ? 'Elige la carpeta donde guardas tu música. Se recordará para la próxima vez (solo en este navegador). Los archivos no salen de tu ordenador.' : 'Elige la carpeta donde guardas tu música. En este navegador hay que elegirla en cada visita (en Chrome o Edge se recuerda). Los archivos no salen de tu ordenador.', [['📁 Elegir carpeta', pickMusicFolder, 'primary']]],
+    pick: ['📁', 'Elige tu carpeta de música', window.showDirectoryPicker ? 'Elige la carpeta donde guardas tu música. Se recordará para la próxima vez (solo en este navegador). Los archivos no salen de tu ordenador.' : (window.RV_IOS ? 'Elige tus canciones en la app Archivos (puedes seleccionar varias a la vez). En el iPhone hay que volver a elegirlas cada vez que abres la app. Los archivos no salen del móvil.' : 'Elige la carpeta donde guardas tu música. En este navegador hay que elegirla en cada visita (en Chrome o Edge se recuerda). Los archivos no salen de tu ordenador.'), [[window.RV_IOS ? '🎵 Elegir canciones' : '📁 Elegir carpeta', pickMusicFolder, 'primary']]],
     regrant: ['📁', `Tu carpeta «${musicState.folderName}»`, 'El navegador pide confirmar otra vez el acceso a la carpeta de música.', [[`🔓 Permitir acceso a «${musicState.folderName}»`, regrantMusicFolder, 'primary'], ['📁 Elegir otra carpeta', pickMusicFolder]]],
     empty: ['🔍', 'No se ha encontrado música', isAndroidApp() ? 'Android no tiene canciones registradas en el móvil. Copia tu música (mp3, m4a, flac, ogg…) a la carpeta «Music» y vuelve a buscar.' : 'Esa carpeta no tiene archivos de música (mp3, m4a, flac, ogg, opus, wav…).', [[isAndroidApp() ? '🔄 Buscar canciones nuevas' : '📁 Elegir otra carpeta', () => (isAndroidApp() ? scanMusicNow() : pickMusicFolder()), 'primary']]],
     error: ['⚠️', 'No se pudo leer la música', detail || 'Error desconocido', [['🔄 Reintentar', () => ensureMusicLibrary(true), 'primary']]]

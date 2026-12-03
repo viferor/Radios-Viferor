@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Cuídate a tu ritmo",
+  "short_name": "Cuídate a tu ritmo",
+  "description": "Radios, podcasts y tu música, a tu ritmo.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f84f5",
+  "theme_color": "#d32f2f",
+  "lang": "es",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

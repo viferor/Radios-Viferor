@@ -1948,3 +1948,20 @@ html.dark-mode .donate-hint{color:#81c784}
 /* 1.44.0 — Botón «Invítame a un café» también en Podcasts y Música */
 .pn-ico.pn-donate{width:40px;height:40px;flex:0 0 40px;margin-right:4px;background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000;font-size:1.15rem;box-shadow:0 2px 6px rgba(255,159,10,.35)}
 .mus-searchbar button.mus-donate,html.dark-mode .mus-searchbar button.mus-donate{background:linear-gradient(135deg,#ffd60a,#ff9f0a);border-color:#f0b400;color:#000}
+
+/* 1.45.0 — Instalar en el iPhone (sin App Store) */
+.install-modal-card{width:min(460px,100%);overflow-y:auto}
+.install-intro{font-size:.88rem;line-height:1.45;margin:0 0 6px}
+.install-steps{margin:6px 0 4px 20px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem;line-height:1.4}
+.install-ico{display:inline-block;background:#eef2f5;border-radius:6px;padding:0 5px}
+.install-note{font-size:.8rem;background:#fff3cd;border:1px solid #f0d98a;border-radius:10px;padding:8px 10px;margin:8px 0 0}
+.install-limits{margin-top:10px;font-size:.82rem;line-height:1.45}
+.install-limits summary{font-weight:800;cursor:pointer;padding:6px 0}
+.install-limits p{margin:6px 0}
+html.dark-mode .install-modal-card{background:#11151a;color:#f5f7f9}
+html.dark-mode .install-ico{background:#262c33}
+html.dark-mode .install-note{background:#3a2f12;border-color:#6d5a24;color:#ffe08a}
+html.dark-mode .install-modal-card .error-modal-head button{background:#262c33;color:#f5f7f9}
+/* iPhone: que nada quede debajo de la barrita de abajo (indicador de inicio) */
+html.ios body{padding-bottom:env(safe-area-inset-bottom)}
+html.ios body.podcast-subs-fullscreen .view-podcasts{bottom:env(safe-area-inset-bottom)}

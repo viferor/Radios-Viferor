@@ -5,11 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#d32f2f" />
 <script>try{if(localStorage.getItem('radios_viferor_theme')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}</script>
+<script>
+// iPhone/iPad (también el iPad que se presenta como Mac) y app instalada en la pantalla de inicio.
+(function(){var d=document.documentElement,n=navigator;
+window.RV_IOS=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);
+window.RV_STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||n.standalone===true;
+if(window.RV_IOS){d.classList.add('ios');var v=document.querySelector('meta[name=viewport]');if(v)v.content+=', viewport-fit=cover';}
+if(window.RV_STANDALONE)d.classList.add('standalone');})();
+</script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Cuídate a tu ritmo" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <title>Cuídate a tu ritmo</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<link rel="stylesheet" href="styles.css?v=14400" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css?v=14500" />
 </head>
 <body>
 <header class="app-header">
@@ -21,6 +34,7 @@
 </div>
 <div class="settings-menu" id="settingsMenu" hidden>
   <div class="settings-menu-title">⚙️ Ajustes</div>
+  <button id="btnInstallApp" type="button" hidden>📲 Instalar la app</button>
   <button id="btnDonate" type="button">☕ Invítame a un café</button>
   <button id="btnErrorLog" type="button">🧾 Registro de errores</button>
   <button id="btnCheckUpdates" type="button">🔄 Buscar actualizaciones</button>
@@ -251,6 +265,29 @@
   </div>
 </div>
 
+<div class="error-modal install-modal" id="installModal" hidden>
+  <div class="error-modal-card install-modal-card" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="error-modal-head"><h2 id="installTitle">📲 Instalar en el iPhone</h2><button id="btnCloseInstall" type="button" aria-label="Cerrar">✕</button></div>
+    <div id="installIos">
+      <p class="install-intro">Sin App Store: se añade a la pantalla de inicio y se abre a pantalla completa, con su icono, como una app más.</p>
+      <ol class="install-steps">
+        <li>Abre <b>radiosviferor.vercel.app</b> en <b>Safari</b>.</li>
+        <li>Toca el botón <b>Compartir</b> <span class="install-ico">⬆️</span> (abajo en el iPhone, arriba en el iPad).</li>
+        <li>Baja y elige <b>«Añadir a pantalla de inicio»</b> <span class="install-ico">➕</span></li>
+        <li>Deja activado <b>«Abrir como app web»</b> si sale, y toca <b>Añadir</b>. Ahí puedes cambiar el nombre si lo quieres más corto.</li>
+      </ol>
+      <p class="install-note" id="installNotSafari" hidden>⚠️ Estás en otro navegador. En iOS 16.4 o posterior también se puede desde su menú Compartir, pero con Safari es más fiable.</p>
+      <details class="install-limits"><summary>Qué funciona en el iPhone</summary>
+        <p>✅ Radios, podcasts (suscripciones, cola, listas, velocidad, progreso), letras, búsqueda, favoritos y backups. Sigue sonando con la pantalla bloqueada y con controles en la pantalla de bloqueo.</p>
+        <p>⚠️ <b>Mi música</b>: hay que elegir las canciones desde la app Archivos (no se puede elegir una carpeta) y hay que volver a elegirlas cada vez que se abre la app.</p>
+        <p>❌ Solo en Android: descargar episodios para escucharlos sin conexión, avisos de episodios nuevos, el widget, abrir audios desde otras apps y editar o borrar archivos del móvil.</p>
+        <p>💡 Tus datos del Android no pasan solos al iPhone: usa ☰ → «Backup completo» en uno y «Restaurar backup» en el otro.</p>
+      </details>
+    </div>
+    <div id="installOther" hidden><p class="install-intro">En el menú de tu navegador busca <b>«Instalar app»</b> o <b>«Añadir a pantalla de inicio»</b>.</p></div>
+  </div>
+</div>
+
 <div class="update-modal" id="updateModal" hidden>
   <div class="update-modal-card"><h2>🔄 Buscar actualizaciones</h2><p id="updateStatus">Comprobando versión…</p><button id="btnCloseUpdate" type="button">Cerrar</button></div>
 </div>
@@ -278,18 +315,18 @@
   </div>
 </div>
 
-<script src="version.js?v=14400"></script>
+<script src="version.js?v=14500"></script>
 <script src="vendor/hls.min.js"></script>
-<script src="stations-data.js?v=14400"></script>
-<script src="buscador-radios.js?v=14400"></script>
-<script src="app.js?v=14400"></script>
-<script src="podcasts.js?v=14400"></script>
-<script src="podcast-listas.js?v=14400"></script>
-<script src="podcast-inicio.js?v=14400"></script>
-<script src="motor-nativo.js?v=14400"></script>
-<script src="musica.js?v=14400"></script>
-<script src="letras.js?v=14400"></script>
-<script src="ecualizador.js?v=14400"></script>
-<script src="diagnostics.js?v=14400"></script>
+<script src="stations-data.js?v=14500"></script>
+<script src="buscador-radios.js?v=14500"></script>
+<script src="app.js?v=14500"></script>
+<script src="podcasts.js?v=14500"></script>
+<script src="podcast-listas.js?v=14500"></script>
+<script src="podcast-inicio.js?v=14500"></script>
+<script src="motor-nativo.js?v=14500"></script>
+<script src="musica.js?v=14500"></script>
+<script src="letras.js?v=14500"></script>
+<script src="ecualizador.js?v=14500"></script>
+<script src="diagnostics.js?v=14500"></script>
 </body>
 </html>

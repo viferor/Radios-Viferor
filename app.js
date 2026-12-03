@@ -1067,7 +1067,9 @@ async function intentarFuente(source, token) {
   audio.load();
   const url = source.url;
   await prepararAudioRadio(url);
-  if (esHls(url) && window.Hls && Hls.isSupported()) {
+  // En iPhone/iPad el HLS nativo de Safari va mejor (sigue sonando con la pantalla bloqueada).
+  const hlsNativo = window.RV_IOS && audio.canPlayType('application/vnd.apple.mpegurl');
+  if (esHls(url) && !hlsNativo && window.Hls && Hls.isSupported()) {
     return new Promise((resolve, reject) => {
       hls = new Hls({ enableWorker: true });
       hls.on(Hls.Events.ERROR, (_, data) => {
@@ -2108,6 +2110,7 @@ function init() {
     }
   });
   iniciarDonativo();
+  iniciarInstalar();
   // Busca mientras escribes; los chips de arriba quitan cada filtro.
   document.getElementById('textSearch').addEventListener('input', () => {
     actualizarChips();
@@ -2235,5 +2238,49 @@ function iniciarDonativo() {
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && m && !m.hidden) cerrarDonativo();
+  });
+}
+
+// 1.45.0 — Instalar la app sin tienda (iPhone: Compartir → Añadir a pantalla de inicio;
+// Android/escritorio con Chrome o Edge: instalación directa). No sale dentro de la APK.
+let installPrompt = null;
+function iniciarInstalar() {
+  const btn = document.getElementById('btnInstallApp');
+  const modal = document.getElementById('installModal');
+  if (!btn || !modal) return;
+  const enApk = !!window.Android;
+  const mostrar = () => (btn.hidden = enApk || window.RV_STANDALONE || !(window.RV_IOS || installPrompt));
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    installPrompt = e;
+    mostrar();
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    btn.hidden = true;
+  });
+  mostrar();
+  btn.addEventListener('click', async () => {
+    document.getElementById('settingsMenu')?.setAttribute('hidden', '');
+    if (installPrompt && !window.RV_IOS) {
+      installPrompt.prompt();
+      try {
+        await installPrompt.userChoice;
+      } catch {}
+      installPrompt = null;
+      mostrar();
+      return;
+    }
+    const ios = !!window.RV_IOS;
+    document.getElementById('installIos').hidden = !ios;
+    document.getElementById('installOther').hidden = ios;
+    document.getElementById('installTitle').textContent = ios ? '📲 Instalar en el iPhone' : '📲 Instalar la app';
+    const otroNav = ios && /CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+    document.getElementById('installNotSafari').hidden = !otroNav;
+    modal.hidden = false;
+  });
+  document.getElementById('btnCloseInstall')?.addEventListener('click', () => (modal.hidden = true));
+  modal.addEventListener('click', e => {
+    if (e.target === modal) modal.hidden = true;
   });
 }
