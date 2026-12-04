@@ -619,12 +619,40 @@ function configurarGestoRadiosPodcasts() {
   let sx = 0,
     sy = 0,
     tracking = false;
+  // ¿Hay bajo el dedo algo que se desplace en horizontal (carruseles de podcasts, chips,
+  // filas de portadas…)? Entonces el deslizamiento es para ese scroll, no para cambiar de
+  // pestaña. Se mira cualquier contenedor, no una lista fija de clases, para que las
+  // secciones nuevas con scroll lateral no vuelvan a chocar con el gesto.
+  const dentroDeScrollHorizontal = el => {
+    for (let n = el; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+      if (n.nodeType !== 1 || n.scrollWidth <= n.clientWidth + 2) continue;
+      const ox = getComputedStyle(n).overflowX;
+      if (ox === 'auto' || ox === 'scroll') return true;
+    }
+    return false;
+  };
   const ignorar = el => {
     if (!el) return true;
-    return !!el.closest(
-      'input,textarea,select,button,a,[contenteditable="true"],.player-bar,.pod-player,.pod-expanded,.dragging,.settings-menu,.mus-tabs,.mus-chips,.fx-chips,.pod-sheet,.lyr-panel,.fx-panel,.radio-now-panel,.pod-tiles-scroll'
-    );
+    if (
+      el.closest(
+        'input,textarea,select,button,a,[contenteditable="true"],.player-bar,.pod-player,.pod-expanded,.dragging,.settings-menu,.mus-tabs,.mus-chips,.fx-chips,.pod-sheet,.lyr-panel,.fx-panel,.radio-now-panel,.pod-tiles-scroll,.pod-chips,.pod-modes,.pn-carousel,.pn-search-chips'
+      )
+    )
+      return true;
+    return dentroDeScrollHorizontal(el);
   };
+  // Por si el contenedor aún no tenía scroll al empezar (contenido que carga tarde): si
+  // algo se ha desplazado en horizontal durante el gesto, tampoco se cambia de pestaña.
+  let scrolledX = false;
+  document.addEventListener(
+    'scroll',
+    e => {
+      const t = e.target;
+      if (tracking && t && t.nodeType === 1 && t.scrollLeft !== (t._rvSL || 0)) scrolledX = true;
+      if (t && t.nodeType === 1) t._rvSL = t.scrollLeft;
+    },
+    { passive: true, capture: true }
+  );
   const vistaActual = () => {
     const fav = document.getElementById('viewFav'),
       pods = document.getElementById('viewPodcasts'),
@@ -668,6 +696,7 @@ function configurarGestoRadiosPodcasts() {
       const t = e.touches[0];
       sx = t.clientX;
       sy = t.clientY;
+      scrolledX = false;
       tracking = true;
     },
     { passive: true }
@@ -678,7 +707,7 @@ function configurarGestoRadiosPodcasts() {
     e => {
       if (!tracking || !e.changedTouches.length) return;
       tracking = false;
-      if (!enMenuPrincipal()) return;
+      if (scrolledX || !enMenuPrincipal()) return;
       const t = e.changedTouches[0],
         dx = t.clientX - sx,
         dy = t.clientY - sy;

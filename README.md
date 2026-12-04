@@ -1,6 +1,13 @@
 # Radios Viferor
 Radios y podcast
 
+## 1.46.1 — El gesto de cambiar de pestaña ya no se come el scroll lateral
+
+- Al deslizar en horizontal sobre un carrusel o una fila con scroll lateral (secciones de la
+  portada de Podcasts, chips, etc.) ahora se desplaza esa fila en vez de cambiar de pestaña.
+  El gesto detecta cualquier contenedor con scroll horizontal bajo el dedo (no una lista
+  fija), y si algo se desplazó en horizontal durante el gesto tampoco cambia de pestaña.
+
 ## 1.46.0 — App para iPhone (IPA) sin App Store, como Cuídate
 
 - Nueva carpeta `ios-app/` (Capacitor 8) y flujo `.github/workflows/ios-ipa.yml`: GitHub
