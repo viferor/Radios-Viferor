@@ -1,0 +1,72 @@
+name: iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios-app/**', '.github/workflows/ios-ipa.yml']
+concurrency:
+  group: ios-ipa
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ios-app
+          sparse-checkout-cone-mode: true
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependencias
+        working-directory: ios-app
+        run: npm install --no-audit --no-fund
+      - name: Crear proyecto iOS
+        working-directory: ios-app
+        run: |
+          npx cap add ios
+          npx cap sync ios
+          ls ios/App
+      - name: Audio en segundo plano, nombre e icono
+        working-directory: ios-app
+        run: |
+          P=ios/App/App/Info.plist
+          pb(){ /usr/libexec/PlistBuddy -c "$1" "$P" || true; }
+          N="Cuídate a tu ritmo"
+          pb "Set :CFBundleDisplayName $N"
+          pb "Add :CFBundleDisplayName string $N"
+          pb "Delete :UIBackgroundModes"
+          pb "Add :UIBackgroundModes array"
+          pb "Add :UIBackgroundModes:0 string audio"
+          pb "Add :ITSAppUsesNonExemptEncryption bool false"
+          # Sesión de audio «playback»: sigue sonando con la pantalla bloqueada y con el modo silencio.
+          A=ios/App/App/AppDelegate.swift
+          perl -0pi -e 's/import UIKit/import UIKit\nimport AVFoundation/' "$A"
+          perl -0pi -e 's/(didFinishLaunchingWithOptions[^{]*\{)/$1\n        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])\n        try? AVAudioSession.sharedInstance().setActive(true)/' "$A"
+          grep -n "AVAudioSession\|AVFoundation" "$A"
+          grep -q "setCategory(.playback" "$A"
+          ICON=$(ls ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png | head -1)
+          cp icon-1024.png "$ICON"
+      - name: Compilar
+        working-directory: ios-app/ios/App
+        run: |
+          if [ -d App.xcworkspace ]; then T="-workspace App.xcworkspace"; else T="-project App.xcodeproj"; fi
+          xcodebuild $T -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -n 80
+          test -d build/Build/Products/Release-iphoneos/App.app
+      - name: Empaquetar IPA
+        working-directory: ios-app/ios/App
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry ../../CuidateATuRitmo-iOS.ipa Payload
+          ls -la ../../CuidateATuRitmo-iOS.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CuidateATuRitmo-iOS
+          path: ios-app/CuidateATuRitmo-iOS.ipa
+          retention-days: 30
